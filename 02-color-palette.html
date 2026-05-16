@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F0F0EE; font-family: 'Inter', sans-serif; padding: 36px 28px; color: #111; }
+
+  .page-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 30px;
+  }
+
+  /* ---- SECTION ---- */
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 12px;
+    margin-top: 30px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+
+  /* ---- SWATCH ROW ---- */
+  .swatch-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .swatch-card {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+
+  .swatch-block {
+    height: 80px;
+    width: 100%;
+  }
+
+  .swatch-info {
+    padding: 10px 12px 12px;
+  }
+
+  .swatch-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 2px;
+  }
+
+  .swatch-hex {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: #666;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .swatch-use {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #999;
+    line-height: 1.5;
+  }
+
+  /* ---- USAGE DEMO ---- */
+  .demo-section {
+    margin-top: 32px;
+  }
+
+  .demo-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+  }
+
+  .demo-header {
+    background: #072245;
+    padding: 22px 26px;
+    color: #fff;
+  }
+
+  .demo-header .co-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 3px;
+  }
+
+  .demo-header .co-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #70B49A;
+  }
+
+  .demo-body {
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .demo-chip {
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .demo-chip .chip-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .demo-chip .chip-val {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .demo-chip .chip-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    margin-top: 4px;
+    opacity: 0.75;
+  }
+
+  .demo-footer {
+    background: #F5F7F7;
+    padding: 14px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .demo-footer .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 8px 18px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .note {
+    margin-top: 24px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 11.5px;
+    color: #555;
+    line-height: 1.65;
+  }
+  .note strong { color: #111; }
+</style>
+</head>
+<body>
+
+<div class="page-title">Madani Strategies — Color Palette (Extracted from Logo)</div>
+
+<!-- PRIMARY -->
+<div class="section-label">Primary Colors</div>
+<div class="swatch-row">
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#072245;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Deep Navy</div>
+      <div class="swatch-hex">#072245</div>
+      <div class="swatch-use">Primary brand color. Logo text, headings, dark backgrounds, nav bars.</div>
+    </div>
+  </div>
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#488DAE;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Ocean Blue</div>
+      <div class="swatch-hex">#488DAE</div>
+      <div class="swatch-use">Globe left hemisphere. Accents, links, subheadings, chart fills.</div>
+    </div>
+  </div>
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#70B49A;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Forest Teal</div>
+      <div class="swatch-hex">#70B49A</div>
+      <div class="swatch-use">Globe right hemisphere. Highlight color, tags, callout borders, CTA buttons.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECONDARY -->
+<div class="section-label">Secondary Colors</div>
+<div class="swatch-row">
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#49848D;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Deep Teal</div>
+      <div class="swatch-hex">#49848D</div>
+      <div class="swatch-use">Globe center. Mid-weight accents, dividers, secondary buttons.</div>
+    </div>
+  </div>
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#55656F;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Slate Grey</div>
+      <div class="swatch-hex">#55656F</div>
+      <div class="swatch-use">Wave/mist at globe base. Captions, footnotes, secondary text, borders.</div>
+    </div>
+  </div>
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#EEF4F2; border: 1px solid #e0e8e5;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Mist White</div>
+      <div class="swatch-hex">#EEF4F2</div>
+      <div class="swatch-use">Derived from globe highlights. Page backgrounds, section fills, table rows.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NEUTRALS -->
+<div class="section-label">Neutrals</div>
+<div class="swatch-row">
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#111820;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Ink</div>
+      <div class="swatch-hex">#111820</div>
+      <div class="swatch-use">Body text on light backgrounds. Never pure black.</div>
+    </div>
+  </div>
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#F5F7F6; border: 1px solid #e8ece9;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Off-White</div>
+      <div class="swatch-hex">#F5F7F6</div>
+      <div class="swatch-use">Default page/document background. Clean but not clinical.</div>
+    </div>
+  </div>
+
+  <div class="swatch-card">
+    <div class="swatch-block" style="background:#FFFFFF; border: 1px solid #e8ece9;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">White</div>
+      <div class="swatch-hex">#FFFFFF</div>
+      <div class="swatch-use">Cards, content panels, document body. Always with surrounding context color.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- USAGE DEMO -->
+<div class="demo-section">
+  <div class="section-label">In-Context Preview</div>
+  <div class="demo-card">
+
+    <div class="demo-header">
+      <div class="co-name">Madani Strategies</div>
+      <div class="co-tag">Nature-Aligned Corporate Strategy</div>
+    </div>
+
+    <div class="demo-body">
+
+      <div class="demo-chip" style="background:#EEF4F2;">
+        <div class="chip-label" style="color:#49848D;">Engagements</div>
+        <div class="chip-val" style="color:#072245;">12</div>
+        <div class="chip-sub" style="color:#55656F;">Active clients, 2025</div>
+      </div>
+
+      <div class="demo-chip" style="background:#072245;">
+        <div class="chip-label" style="color:#70B49A;">Sectors</div>
+        <div class="chip-val" style="color:#FFFFFF;">Forestry · Mining · Palm Oil</div>
+        <div class="chip-sub" style="color:#488DAE;">Primary focus areas</div>
+      </div>
+
+      <div class="demo-chip" style="background:#49848D;">
+        <div class="chip-label" style="color:#EEF4F2;">Impact</div>
+        <div class="chip-val" style="color:#FFFFFF;">3.2M ha</div>
+        <div class="chip-sub" style="color:#EEF4F2;">Landscapes under review</div>
+      </div>
+
+    </div>
+
+    <div class="demo-footer">
+      <span style="font-family:'Inter',sans-serif; font-size:11px; color:#55656F;">Q2 2025 — Strategy Review</span>
+      <div style="display:flex; gap:10px;">
+        <span class="btn" style="background:#EEF4F2; color:#072245;">Download Report</span>
+        <span class="btn" style="background:#70B49A; color:#fff;">Request Briefing</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="note">
+  <strong>All hex values extracted directly from the logo file.</strong> The gradient in the globe spans Ocean Blue (#488DAE) through Deep Teal (#49848D) to Forest Teal (#70B49A). Deep Navy (#072245) is the exact color of both "MADANI" and "STRATEGIES" text in the logo.
+</div>
+
+</body>
+</html>

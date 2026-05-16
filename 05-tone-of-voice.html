@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F0F1EE; font-family: 'Inter', sans-serif; padding: 36px 28px; color: #111; }
+
+  .page-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: #888; margin-bottom: 8px;
+  }
+  .page-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px; color: #aaa; margin-bottom: 32px;
+  }
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #aaa; margin-bottom: 14px; margin-top: 36px;
+  }
+
+  /* BRAND VOICE PILLARS */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .pillar-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .pillar-top {
+    padding: 20px 18px 16px;
+    border-bottom: 1px solid #F0F1EE;
+  }
+  .pillar-number {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: #EEF4F2; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pillar-word {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: #072245; margin-bottom: 4px;
+  }
+  .pillar-word-id {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px; font-weight: 400;
+    color: #70B49A; font-style: italic;
+  }
+  .pillar-body {
+    padding: 14px 18px 18px;
+  }
+  .pillar-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; color: #555; line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .pillar-not {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; color: #aaa; line-height: 1.55;
+  }
+  .pillar-not strong { color: #DC2626; font-weight: 500; }
+
+  /* VOICE DIMENSIONS */
+  .dimensions-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .dim-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #F5F7F6;
+  }
+  .dim-row:last-child { border-bottom: none; }
+  .dim-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    color: #072245;
+  }
+  .dim-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px; color: #aaa;
+    margin-top: 2px;
+  }
+  .dim-slider {
+    position: relative;
+    height: 4px;
+    background: #EEF4F2;
+    border-radius: 2px;
+    margin: 0 8px;
+  }
+  .dim-fill {
+    position: absolute;
+    left: 0; top: 0; height: 100%;
+    background: linear-gradient(90deg, #488DAE, #70B49A);
+    border-radius: 2px;
+  }
+  .dim-dot {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px;
+    background: #072245;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #072245;
+  }
+  .dim-ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+  }
+  .dim-end {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; color: #ccc;
+  }
+  .dim-note {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px; color: #666; line-height: 1.55;
+  }
+
+  /* BEFORE / AFTER */
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .ba-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .ba-header {
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ba-header.wrong { background: #FEF2F2; }
+  .ba-header.right { background: #F0FDF4; }
+  .ba-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .ba-badge.wrong { color: #DC2626; }
+  .ba-badge.right { color: #059669; }
+  .ba-context {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px; color: #aaa;
+    margin-left: auto;
+  }
+  .ba-body {
+    padding: 16px 18px 18px;
+  }
+  .ba-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; color: #2a2a2a; line-height: 1.75;
+    margin-bottom: 10px;
+  }
+  .ba-text.id { font-style: italic; color: #444; }
+  .ba-annotation {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; line-height: 1.55;
+    padding: 8px 10px; border-radius: 6px;
+  }
+  .ba-annotation.wrong { background: #FEF2F2; color: #991B1B; }
+  .ba-annotation.right { background: #F0FDF4; color: #166534; }
+
+  /* BILINGUAL RULES */
+  .bilingual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .bilingual-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .bilingual-lang {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 2px solid;
+  }
+  .bilingual-lang.en { color: #488DAE; border-color: #488DAE; }
+  .bilingual-lang.id { color: #70B49A; border-color: #70B49A; }
+  .bilingual-rule {
+    margin-bottom: 14px;
+  }
+  .bilingual-rule-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    color: #072245; margin-bottom: 5px;
+  }
+  .bilingual-rule-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px; color: #555; line-height: 1.65;
+  }
+  .bilingual-example {
+    margin-top: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; color: #888;
+    background: #F5F7F6; border-radius: 5px;
+    padding: 6px 10px; line-height: 1.6;
+  }
+  .bilingual-example em { color: #072245; font-style: normal; font-weight: 500; }
+
+  /* PROHIBITED */
+  .prohibited-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .prohibited-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 16px 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    border-top: 3px solid #FCA5A5;
+  }
+  .prohibited-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    color: #DC2626; margin-bottom: 6px;
+  }
+  .prohibited-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px; color: #666; line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .prohibited-example {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; color: #DC2626;
+    background: #FEF2F2; border-radius: 5px;
+    padding: 5px 8px; line-height: 1.55;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">Madani Strategies — Tone of Voice</div>
+<div class="page-sub">Brand Guideline · Section 5 of N · Bilingual: English & Indonesian</div>
+
+<!-- FOUR PILLARS -->
+<div class="section-label">The Four Voice Pillars</div>
+<div class="pillars-grid">
+
+  <div class="pillar-card">
+    <div class="pillar-top">
+      <div class="pillar-number">01</div>
+      <div class="pillar-word">Assertive</div>
+      <div class="pillar-word-id">Tegas</div>
+    </div>
+    <div class="pillar-body">
+      <div class="pillar-desc">Madani Strategies takes positions. We do not hedge conclusions behind passive constructions or qualifying language. When data supports a finding, we state it directly.</div>
+      <div class="pillar-not"><strong>Not:</strong> aggressive, combative, or dismissive of counterarguments. We are direct because we are confident in our analysis, not because we disregard complexity.</div>
+    </div>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-top">
+      <div class="pillar-number">02</div>
+      <div class="pillar-word">Evidence-led</div>
+      <div class="pillar-word-id">Berbasis Data</div>
+    </div>
+    <div class="pillar-body">
+      <div class="pillar-desc">Every claim we make traces back to a source: legal text, empirical data, or named expertise. We cite. We quantify when possible. We distinguish between what the evidence shows and what we recommend.</div>
+      <div class="pillar-not"><strong>Not:</strong> data-dense for its own sake. Numbers serve arguments. We never drop statistics without explaining what they mean for the reader's decision.</div>
+    </div>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-top">
+      <div class="pillar-number">03</div>
+      <div class="pillar-word">Plain</div>
+      <div class="pillar-word-id">Sederhana</div>
+    </div>
+    <div class="pillar-body">
+      <div class="pillar-desc">We use the shortest word that carries the full meaning. We write in active voice. We avoid jargon unless the audience requires it, and when we use technical terms, we define them once and use them consistently.</div>
+      <div class="pillar-not"><strong>Not:</strong> simplistic. Plain language is not the absence of sophistication. It is sophistication made accessible. We never sacrifice precision for readability.</div>
+    </div>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-top">
+      <div class="pillar-number">04</div>
+      <div class="pillar-word">Expert</div>
+      <div class="pillar-word-id">Berkompeten</div>
+    </div>
+    <div class="pillar-body">
+      <div class="pillar-desc">Our expertise shows through the quality of our analysis, not through credentials or institutional language. We write as practitioners who have worked inside the systems we analyze.</div>
+      <div class="pillar-not"><strong>Not:</strong> academic or self-promotional. We do not cite our own work as authority. We do not use complex sentence structures to signal intelligence.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- VOICE DIMENSIONS -->
+<div class="section-label">Voice Positioning</div>
+<div class="dimensions-card">
+
+  <div class="dim-row">
+    <div>
+      <div class="dim-label">Formality</div>
+      <div class="dim-sub">Register level</div>
+    </div>
+    <div>
+      <div class="dim-slider">
+        <div class="dim-fill" style="width:65%;"></div>
+        <div class="dim-dot" style="left:calc(65% - 5px);"></div>
+      </div>
+      <div class="dim-ends">
+        <span class="dim-end">Casual</span>
+        <span class="dim-end">Formal</span>
+      </div>
+    </div>
+    <div class="dim-note">Professional but not stiff. We use contractions sparingly in English. In Indonesian, we use <em>kami</em> not <em>kita</em> in formal documents, and avoid overly bureaucratic constructions.</div>
+  </div>
+
+  <div class="dim-row">
+    <div>
+      <div class="dim-label">Complexity</div>
+      <div class="dim-sub">Sentence & concept density</div>
+    </div>
+    <div>
+      <div class="dim-slider">
+        <div class="dim-fill" style="width:45%;"></div>
+        <div class="dim-dot" style="left:calc(45% - 5px);"></div>
+      </div>
+      <div class="dim-ends">
+        <span class="dim-end">Simple</span>
+        <span class="dim-end">Complex</span>
+      </div>
+    </div>
+    <div class="dim-note">We write complex ideas in simple sentences. One idea per sentence. Short paragraphs. We do not compress three arguments into one sentence to appear sophisticated.</div>
+  </div>
+
+  <div class="dim-row">
+    <div>
+      <div class="dim-label">Warmth</div>
+      <div class="dim-sub">Human vs. institutional</div>
+    </div>
+    <div>
+      <div class="dim-slider">
+        <div class="dim-fill" style="width:40%;"></div>
+        <div class="dim-dot" style="left:calc(40% - 5px);"></div>
+      </div>
+      <div class="dim-ends">
+        <span class="dim-end">Cold</span>
+        <span class="dim-end">Warm</span>
+      </div>
+    </div>
+    <div class="dim-note">Lean institutional. We are not a charity or an advocacy NGO. Warmth appears in how we frame community impact — not in tone. We acknowledge human stakes without sentimentalizing them.</div>
+  </div>
+
+  <div class="dim-row">
+    <div>
+      <div class="dim-label">Urgency</div>
+      <div class="dim-sub">Pace and pressure</div>
+    </div>
+    <div>
+      <div class="dim-slider">
+        <div class="dim-fill" style="width:70%;"></div>
+        <div class="dim-dot" style="left:calc(70% - 5px);"></div>
+      </div>
+      <div class="dim-ends">
+        <span class="dim-end">Measured</span>
+        <span class="dim-end">Urgent</span>
+      </div>
+    </div>
+    <div class="dim-note">We write with urgency because the issues are urgent. But urgency comes from the facts, not from exclamation marks or alarm language. The data creates the pressure. We do not amplify it artificially.</div>
+  </div>
+
+  <div class="dim-row">
+    <div>
+      <div class="dim-label">Perspective</div>
+      <div class="dim-sub">Neutral vs. positioned</div>
+    </div>
+    <div>
+      <div class="dim-slider">
+        <div class="dim-fill" style="width:75%;"></div>
+        <div class="dim-dot" style="left:calc(75% - 5px);"></div>
+      </div>
+      <div class="dim-ends">
+        <span class="dim-end">Neutral</span>
+        <span class="dim-end">Positioned</span>
+      </div>
+    </div>
+    <div class="dim-note">We take positions. We are not a journalism outlet or a research institution obligated to present all sides equally. We present evidence fairly, then draw a conclusion. Clients hire us for judgment, not for balance.</div>
+  </div>
+
+</div>
+
+<!-- BEFORE / AFTER: ENGLISH -->
+<div class="section-label">Voice in Practice — English</div>
+<div class="ba-grid">
+
+  <div class="ba-card">
+    <div class="ba-header wrong">
+      <span class="ba-badge wrong">✗ Avoid</span>
+      <span class="ba-context">Executive brief opening</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"It could be argued that Indonesia's current regulatory framework may present certain challenges for corporations seeking to align their operations with emerging sustainability standards, particularly in the forestry and land-use sectors, where governance complexity remains a significant consideration."</div>
+      <div class="ba-annotation wrong">Passive. Hedged with "could", "may", "certain", "remains". Buries the point. Says nothing the reader can act on.</div>
+    </div>
+  </div>
+
+  <div class="ba-card">
+    <div class="ba-header right">
+      <span class="ba-badge right">✓ Madani Voice</span>
+      <span class="ba-context">Executive brief opening</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"Indonesia's forestry regulations create three compliance gaps that expose corporations to legal and reputational risk. This brief identifies each gap, maps its legal basis, and recommends the minimum steps to close it before the next concession renewal cycle."</div>
+      <div class="ba-annotation right">Active. States the problem in numbers. Tells the reader exactly what the document delivers. No hedging.</div>
+    </div>
+  </div>
+
+  <div class="ba-card">
+    <div class="ba-header wrong">
+      <span class="ba-badge wrong">✗ Avoid</span>
+      <span class="ba-context">Recommendation section</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"Stakeholders should consider exploring opportunities to potentially leverage existing community engagement mechanisms to facilitate more inclusive participation in land-use decision-making processes going forward."</div>
+      <div class="ba-annotation wrong">ESG jargon stacked on ESG jargon. "Potentially leverage", "facilitate", "going forward" — meaningless. No actor, no action, no timeline.</div>
+    </div>
+  </div>
+
+  <div class="ba-card">
+    <div class="ba-header right">
+      <span class="ba-badge right">✓ Madani Voice</span>
+      <span class="ba-context">Recommendation section</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"The company must establish a Free, Prior and Informed Consent process before the Q2 2026 concession renewal. Without it, the license faces a legal challenge under Law No. 32/2009. We recommend starting the community mapping no later than October 2025."</div>
+      <div class="ba-annotation right">Named obligation. Legal anchor. Specific deadline. The reader knows exactly what to do and why it matters.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BEFORE / AFTER: INDONESIAN -->
+<div class="section-label">Voice in Practice — Indonesian</div>
+<div class="ba-grid">
+
+  <div class="ba-card">
+    <div class="ba-header wrong">
+      <span class="ba-badge wrong">✗ Hindari</span>
+      <span class="ba-context">Pembuka ringkasan eksekutif</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"Dalam rangka mendukung upaya-upaya yang berkaitan dengan peningkatan kapasitas tata kelola lingkungan hidup di sektor kehutanan, dipandang perlu untuk mempertimbangkan berbagai aspek regulasi yang berlaku saat ini guna memastikan kepatuhan yang memadai dari para pemangku kepentingan terkait."</div>
+      <div class="ba-annotation wrong">Konstruksi birokrasi. Kalimat pasif berlapis. Tidak ada subjek yang jelas, tidak ada tindakan yang spesifik. Terdengar seperti dokumen pemerintah tahun 1990-an.</div>
+    </div>
+  </div>
+
+  <div class="ba-card">
+    <div class="ba-header right">
+      <span class="ba-badge right">✓ Suara Madani</span>
+      <span class="ba-context">Pembuka ringkasan eksekutif</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"Regulasi kehutanan Indonesia menciptakan tiga celah kepatuhan yang menempatkan perusahaan pada risiko hukum dan reputasi. Brief ini mengidentifikasi setiap celah, memetakan dasar hukumnya, dan merekomendasikan langkah minimum untuk menutupnya sebelum siklus pembaruan konsesi berikutnya."</div>
+      <div class="ba-annotation right">Aktif. Terstruktur. Masalah dinyatakan dalam angka. Pembaca tahu persis apa yang akan diperoleh dari dokumen ini.</div>
+    </div>
+  </div>
+
+  <div class="ba-card">
+    <div class="ba-header wrong">
+      <span class="ba-badge wrong">✗ Hindari</span>
+      <span class="ba-context">Bagian rekomendasi</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"Kami berharap pihak perusahaan dapat kiranya mempertimbangkan untuk menjajaki kemungkinan penguatan mekanisme keterlibatan masyarakat dalam proses pengambilan keputusan tata guna lahan ke depannya."</div>
+      <div class="ba-annotation wrong">"Berharap", "kiranya", "menjajaki kemungkinan" — terlalu sopan hingga kehilangan substansi. Tidak ada kewajiban, tidak ada batas waktu, tidak ada konsekuensi.</div>
+    </div>
+  </div>
+
+  <div class="ba-card">
+    <div class="ba-header right">
+      <span class="ba-badge right">✓ Suara Madani</span>
+      <span class="ba-context">Bagian rekomendasi</span>
+    </div>
+    <div class="ba-body">
+      <div class="ba-text">"Perusahaan wajib menyelesaikan proses FPIC sebelum pembaruan konsesi Q2 2026. Tanpa itu, izin berpotensi digugat berdasarkan UU No. 32/2009. Kami merekomendasikan pemetaan komunitas dimulai paling lambat Oktober 2025."</div>
+      <div class="ba-annotation right">Kewajiban tersebut dinyatakan. Dasar hukum disebutkan. Tenggat waktu spesifik. Pembaca tahu apa yang harus dilakukan dan mengapa hal itu mendesak.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BILINGUAL RULES -->
+<div class="section-label">Bilingual Writing Rules</div>
+<div class="bilingual-grid">
+
+  <div class="bilingual-card">
+    <div class="bilingual-lang en">English Rules</div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">Active voice. Always.</div>
+      <div class="bilingual-rule-desc">The subject performs the action. If you cannot identify who does what in a sentence, rewrite it.</div>
+      <div class="bilingual-example">✗ "Recommendations were provided…"<br>✓ <em>"Madani Strategies recommends…"</em></div>
+    </div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">One idea per sentence.</div>
+      <div class="bilingual-rule-desc">If a sentence contains more than one clause joined by "which", "that", or "whereby", split it.</div>
+      <div class="bilingual-example">✗ "The regulation, which was amended in 2021, creates obligations that companies must meet…"<br>✓ <em>"The 2021 amendment tightened reporting obligations. Companies must now…"</em></div>
+    </div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">No hollow intensifiers.</div>
+      <div class="bilingual-rule-desc">Cut: very, highly, extremely, significantly, substantially. If the word needs an intensifier, find a stronger word.</div>
+      <div class="bilingual-example">✗ "…highly significant deforestation…"<br>✓ <em>"…1.2 million hectares lost between 2019–2023…"</em></div>
+    </div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">Define acronyms once, use consistently.</div>
+      <div class="bilingual-rule-desc">Define on first use, then use the acronym exclusively. Never alternate between the full term and the acronym within the same document.</div>
+      <div class="bilingual-example">✓ <em>"Free, Prior and Informed Consent (FPIC)"</em> on first use, then "FPIC" throughout.</div>
+    </div>
+  </div>
+
+  <div class="bilingual-card">
+    <div class="bilingual-lang id">Aturan Bahasa Indonesia</div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">Gunakan "kami", bukan "kita".</div>
+      <div class="bilingual-rule-desc">Dalam dokumen formal, "kami" menunjukkan entitas yang berbicara. "Kita" mengundang pembaca masuk ke dalam kelompok — sesuai untuk narasi komunitas, tidak untuk brief korporat.</div>
+      <div class="bilingual-example">✗ "Kita perlu memahami bahwa…"<br>✓ <em>"Kami merekomendasikan…" / "Analisis kami menunjukkan…"</em></div>
+    </div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">Hindari nominalisasi berlebihan.</div>
+      <div class="bilingual-rule-desc">Bahasa Indonesia formal cenderung mengubah kata kerja menjadi kata benda. Ini membuat kalimat pasif dan berat. Kembalikan ke kata kerja.</div>
+      <div class="bilingual-example">✗ "Pelaksanaan penerapan kebijakan…"<br>✓ <em>"Perusahaan menerapkan kebijakan…"</em></div>
+    </div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">Istilah teknis: pertahankan dalam bahasa aslinya.</div>
+      <div class="bilingual-rule-desc">Untuk istilah hukum atau teknis yang sudah lazim dalam bahasa Inggris (FPIC, due diligence, carbon credit), gunakan istilah aslinya. Jangan paksa terjemahan yang tidak dikenal.</div>
+      <div class="bilingual-example">✓ <em>"proses FPIC", "due diligence lingkungan", "carbon credit"</em><br>✗ "proses persetujuan bebas dan terinformasi sebelumnya"</div>
+    </div>
+
+    <div class="bilingual-rule">
+      <div class="bilingual-rule-title">Terjemahan adalah adaptasi, bukan konversi.</div>
+      <div class="bilingual-rule-desc">Dokumen Indonesia bukan terjemahan dokumen Inggris. Tulis ulang sesuai struktur bahasa Indonesia yang natural. Urutan argumen boleh berbeda jika itu lebih efektif.</div>
+      <div class="bilingual-example">✓ Versi Indonesia memiliki pembuka konteks yang lebih panjang sebelum masuk ke temuan — karena pembaca Indonesia mengharapkannya.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROHIBITED PATTERNS -->
+<div class="section-label">Prohibited Language Patterns</div>
+<div class="prohibited-grid">
+
+  <div class="prohibited-card">
+    <div class="prohibited-title">ESG Boilerplate</div>
+    <div class="prohibited-desc">Generic sustainability language that every consulting firm uses. It signals nothing and says nothing.</div>
+    <div class="prohibited-example">"…holistic, stakeholder-centric, nature-positive, planet-friendly, impactful solutions…"</div>
+  </div>
+
+  <div class="prohibited-card">
+    <div class="prohibited-title">Hedge Stacking</div>
+    <div class="prohibited-desc">Layering multiple qualifiers to avoid commitment. If the evidence supports a conclusion, state it.</div>
+    <div class="prohibited-example">"…may potentially suggest that it could be possible to consider…"</div>
+  </div>
+
+  <div class="prohibited-card">
+    <div class="prohibited-title">False Urgency</div>
+    <div class="prohibited-desc">Alarm language without data to back it. Urgency must come from facts, not from word choice.</div>
+    <div class="prohibited-example">"…a catastrophic, existential threat demanding immediate emergency action…"</div>
+  </div>
+
+  <div class="prohibited-card">
+    <div class="prohibited-title">Credential Signaling</div>
+    <div class="prohibited-desc">Citing our own experience as a substitute for evidence. Let the analysis demonstrate expertise.</div>
+    <div class="prohibited-example">"…with our 20+ years of experience, we are uniquely positioned to…"</div>
+  </div>
+
+  <div class="prohibited-card">
+    <div class="prohibited-title">Passive Recommendations</div>
+    <div class="prohibited-desc">Recommendations without a named actor, action, and deadline are not recommendations. They are observations.</div>
+    <div class="prohibited-example">"…efforts should be made to improve compliance…"</div>
+  </div>
+
+  <div class="prohibited-card">
+    <div class="prohibited-title">Bureaucratic Indonesian</div>
+    <div class="prohibited-desc">Constructions borrowed from government documents that are impersonal, vague, and inaccessible to non-specialist readers.</div>
+    <div class="prohibited-example">"…dalam rangka optimalisasi pemanfaatan sumber daya hayati secara berkelanjutan…"</div>
+  </div>
+
+</div>
+
+<div style="margin-top:28px; background:#072245; border-radius:12px; padding:24px 28px; box-shadow:0 1px 6px rgba(0,0,0,0.10);">
+  <div style="font-family:'DM Sans',sans-serif; font-size:9px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#70B49A; margin-bottom:12px;">The One-Sentence Test</div>
+  <div style="font-family:'Inter',sans-serif; font-size:13.5px; font-weight:300; color:#fff; line-height:1.75;">Before publishing any Madani Strategies document, ask: <strong style="font-weight:600; color:#70B49A;">could a competitor have written this?</strong> If yes, it does not yet carry our voice. Rewrite until the answer is no.</div>
+</div>
+
+</body>
+</html>

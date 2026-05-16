@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F0F1EE; font-family: 'Inter', sans-serif; padding: 36px 28px; color: #111; }
+
+  .page-title {
+    font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.20em; text-transform: uppercase; color: #888; margin-bottom: 8px;
+  }
+  .page-sub { font-family: 'Inter', sans-serif; font-size: 11.5px; color: #aaa; margin-bottom: 32px; }
+  .section-label {
+    font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #aaa;
+    margin-bottom: 14px; margin-top: 36px;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .four-col { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+
+  /* ---- PHOTOGRAPHY CATEGORIES ---- */
+  .cat-card {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .cat-photo {
+    height: 160px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(7,34,69,0.7) 0%, transparent 60%);
+    z-index: 1;
+  }
+  .cat-badge {
+    position: absolute; bottom: 10px; left: 12px; z-index: 2;
+    font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #70B49A;
+  }
+  .cat-priority {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 700;
+    letter-spacing: 0.10em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 20px;
+  }
+  .priority-primary { background: #70B49A; color: #fff; }
+  .priority-secondary { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+  .cat-info { padding: 14px 16px 16px; }
+  .cat-name {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    color: #072245; margin-bottom: 6px;
+  }
+  .cat-desc {
+    font-family: 'Inter', sans-serif; font-size: 10.5px; color: #555; line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .cat-keywords {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .kw {
+    font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 500;
+    padding: 2px 8px; border-radius: 20px;
+    background: #EEF4F2; color: #49848D;
+  }
+
+  /* ---- PHOTO STYLE RULES ---- */
+  .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .style-card {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .style-demo {
+    height: 120px; display: flex; position: relative; overflow: hidden;
+  }
+  .style-half {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .style-label-overlay {
+    position: absolute; bottom: 6px; left: 0; right: 0; text-align: center;
+    font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 700;
+    letter-spacing: 0.10em; text-transform: uppercase;
+  }
+  .style-divider { width: 2px; background: #fff; flex-shrink: 0; z-index: 2; }
+  .style-info { padding: 14px 16px 16px; }
+  .style-rule-title {
+    font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 600;
+    color: #072245; margin-bottom: 6px;
+  }
+  .style-rule-desc {
+    font-family: 'Inter', sans-serif; font-size: 10.5px; color: #555; line-height: 1.65;
+  }
+
+  /* Simulated photo treatments using CSS */
+  .photo-landscape {
+    background: linear-gradient(160deg, #2d5a27 0%, #3d7a35 25%, #4a9a3f 45%, #6ab04c 60%, #8bc34a 75%, #c8e6c9 100%);
+  }
+  .photo-aerial {
+    background: linear-gradient(135deg, #1a3a1a 0%, #2d5016 20%, #3d6b1f 40%, #5a8a2a 60%, #7aaa38 80%, #a8d05a 100%);
+  }
+  .photo-fieldwork {
+    background: linear-gradient(145deg, #1a2e3a 0%, #2a4a5a 30%, #3a6a7a 60%, #4a8a9a 80%, #5aaaaa 100%);
+  }
+  .photo-community {
+    background: linear-gradient(135deg, #2a1a0a 0%, #4a3020 30%, #6a5040 55%, #8a7060 75%, #aaa090 100%);
+  }
+  .photo-desaturated {
+    background: linear-gradient(160deg, #3a4a3a 0%, #4a5a4a 25%, #5a6a55 45%, #6a7a60 60%, #7a8a6a 75%, #a0a890 100%);
+    filter: saturate(0.3);
+  }
+  .photo-warm {
+    background: linear-gradient(160deg, #5a3a0a 0%, #7a5020 25%, #9a6a30 45%, #ba8a45 60%, #c89a55 75%, #e0c080 100%);
+  }
+  .photo-navy-tint {
+    background: linear-gradient(160deg, #2d5a27 0%, #3d7a35 25%, #4a9a3f 45%, #6ab04c 60%, #8bc34a 75%, #c8e6c9 100%);
+    position: relative;
+  }
+  .photo-navy-tint::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(7,34,69,0.35);
+  }
+  .photo-bright {
+    background: linear-gradient(160deg, #5a9a30 0%, #7aba40 25%, #9ad050 45%, #bae060 60%, #d0f070 75%, #e8ffa0 100%);
+    filter: saturate(1.8) brightness(1.2);
+  }
+  .photo-clean {
+    background: linear-gradient(160deg, #2d5a27 0%, #3d7a35 25%, #4a9a3f 45%, #6ab04c 60%, #8bc34a 75%, #c8e6c9 100%);
+    filter: saturate(0.85) brightness(1.05);
+  }
+  .photo-cluttered {
+    background: repeating-linear-gradient(
+      45deg, #5a8a2a, #5a8a2a 10px, #3d6b1f 10px, #3d6b1f 20px
+    );
+    filter: saturate(1.5) contrast(1.3);
+  }
+
+  /* ---- COLOUR TREATMENT ---- */
+  .treatment-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  }
+  .treatment-card {
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .treatment-demo {
+    height: 80px; position: relative; overflow: hidden;
+  }
+  .treatment-info { padding: 10px 12px 12px; }
+  .treatment-name {
+    font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 600;
+    color: #072245; margin-bottom: 3px;
+  }
+  .treatment-when {
+    font-family: 'Inter', sans-serif; font-size: 9.5px; color: #888; line-height: 1.5;
+  }
+  .treatment-badge {
+    display: inline-block; margin-top: 5px;
+    font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em;
+    padding: 2px 7px; border-radius: 20px;
+  }
+  .t-approved { background: #D1FAE5; color: #065F46; }
+  .t-conditional { background: #FEF3C7; color: #92400E; }
+  .t-avoid { background: #FEE2E2; color: #991B1B; }
+
+  /* ---- ILLUSTRATION SYSTEM ---- */
+  .illus-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .illus-card {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .illus-demo {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: #F8F9F8; position: relative;
+  }
+
+  /* Process diagram mock */
+  .process-mock {
+    display: flex; align-items: center; gap: 6px; width: 100%;
+  }
+  .process-node {
+    flex: 1; background: #EEF4F2; border: 1.5px solid #70B49A;
+    border-radius: 6px; padding: 6px 4px; text-align: center;
+  }
+  .process-node-num {
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #072245;
+    line-height: 1;
+  }
+  .process-node-label {
+    font-family: 'Inter', sans-serif; font-size: 7px; color: #49848D; margin-top: 2px; line-height: 1.3;
+  }
+  .process-arrow {
+    font-size: 10px; color: #488DAE; flex-shrink: 0;
+  }
+
+  /* Data chart mock */
+  .chart-mock {
+    width: 100%; height: 100px; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px;
+  }
+  .chart-bar {
+    flex: 1; border-radius: 3px 3px 0 0; position: relative;
+  }
+  .chart-bar-label {
+    position: absolute; bottom: -14px; left: 0; right: 0; text-align: center;
+    font-family: 'Inter', sans-serif; font-size: 6px; color: #888;
+  }
+  .chart-line-mock {
+    position: absolute; top: 0; left: 0; right: 0;
+    border-top: 1.5px dashed rgba(255,255,255,0.6);
+  }
+
+  /* Territory map mock */
+  .map-mock {
+    width: 100%; height: 100px; position: relative; border-radius: 6px; overflow: hidden;
+    background: #EEF4F2;
+  }
+  .map-zone {
+    position: absolute; border-radius: 4px; opacity: 0.8;
+  }
+  .map-dot {
+    position: absolute; border-radius: 50%; border: 2px solid #fff;
+  }
+  .map-label {
+    position: absolute; font-family: 'DM Sans', sans-serif;
+    font-size: 6px; font-weight: 600; color: #072245;
+  }
+
+  .illus-info { padding: 14px 16px 16px; }
+  .illus-name {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    color: #072245; margin-bottom: 5px;
+  }
+  .illus-desc {
+    font-family: 'Inter', sans-serif; font-size: 10.5px; color: #555; line-height: 1.65;
+    margin-bottom: 8px;
+  }
+  .illus-rule {
+    font-family: 'Inter', sans-serif; font-size: 10px; color: #49848D;
+    background: #EEF4F2; border-radius: 5px; padding: 6px 10px; line-height: 1.55;
+  }
+
+  /* ---- DONTS ---- */
+  .dont-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dont-card {
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06); border-top: 3px solid #FCA5A5;
+  }
+  .dont-demo {
+    height: 90px; display: flex; align-items: center; justify-content: center;
+    padding: 12px; position: relative; overflow: hidden;
+  }
+  .dont-x {
+    position: absolute; top: 8px; right: 8px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #FEE2E2; color: #DC2626;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; z-index: 2;
+  }
+  .dont-info { padding: 10px 14px 13px; }
+  .dont-title {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+    color: #DC2626; margin-bottom: 4px;
+  }
+  .dont-desc {
+    font-family: 'Inter', sans-serif; font-size: 10px; color: #666; line-height: 1.55;
+  }
+
+  /* UNSPLASH GUIDE */
+  .unsplash-card {
+    background: #fff; border-radius: 12px; padding: 22px 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .unsplash-col-title {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+    color: #072245; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #F0F1EE;
+  }
+  .unsplash-item {
+    font-family: 'Inter', sans-serif; font-size: 10.5px; color: #444;
+    line-height: 1.65; margin-bottom: 6px; padding-left: 14px; position: relative;
+  }
+  .unsplash-item::before {
+    content: ''; position: absolute; left: 0; top: 7px;
+    width: 5px; height: 5px; border-radius: 50%;
+  }
+  .unsplash-item.do::before { background: #059669; }
+  .unsplash-item.dont::before { background: #DC2626; }
+</style>
+</head>
+<body>
+
+<div class="page-title">MaGies — Imagery & Photography Style</div>
+<div class="page-sub">Brand Guideline · Section 7 of N · Photography, Illustration & Data Visualisation</div>
+
+<!-- PHOTOGRAPHY CATEGORIES -->
+<div class="section-label">Photography Categories</div>
+<div class="four-col">
+
+  <div class="cat-card">
+    <div class="cat-photo photo-landscape">
+      <div class="cat-overlay"></div>
+      <div class="cat-badge">Landscape</div>
+      <div class="cat-priority priority-primary">Primary</div>
+    </div>
+    <div class="cat-info">
+      <div class="cat-name">Forest & Land Landscapes</div>
+      <div class="cat-desc">Aerial and ground-level views of forests, rivers, coastlines, and agricultural land in Indonesia. These images anchor MaGies in the physical reality of its work.</div>
+      <div class="cat-keywords">
+        <span class="kw">Aerial</span><span class="kw">Canopy</span><span class="kw">River systems</span><span class="kw">Peatland</span><span class="kw">Coastline</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-card">
+    <div class="cat-photo photo-fieldwork">
+      <div class="cat-overlay"></div>
+      <div class="cat-badge">Field Work</div>
+      <div class="cat-priority priority-primary">Primary</div>
+    </div>
+    <div class="cat-info">
+      <div class="cat-name">Work in the Field</div>
+      <div class="cat-desc">People conducting audits, site visits, mapping exercises, and community consultations. Shows MaGies operating where the issues actually are, not only in boardrooms.</div>
+      <div class="cat-keywords">
+        <span class="kw">Site visits</span><span class="kw">Mapping</span><span class="kw">Audit</span><span class="kw">Consultation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-card">
+    <div class="cat-photo photo-community">
+      <div class="cat-overlay"></div>
+      <div class="cat-badge">Community</div>
+      <div class="cat-priority priority-secondary">Secondary</div>
+    </div>
+    <div class="cat-info">
+      <div class="cat-name">Community & People</div>
+      <div class="cat-desc">Local communities, indigenous peoples, and affected populations in their own context. Never staged. Never tokenistic. Always in service of a specific argument in the document.</div>
+      <div class="cat-keywords">
+        <span class="kw">Authentic</span><span class="kw">Contextual</span><span class="kw">Dignified</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-card">
+    <div class="cat-photo photo-aerial">
+      <div class="cat-overlay"></div>
+      <div class="cat-badge">Data Context</div>
+      <div class="cat-priority priority-secondary">Secondary</div>
+    </div>
+    <div class="cat-info">
+      <div class="cat-name">Contextual Data Imagery</div>
+      <div class="cat-desc">Satellite imagery, land-use maps, and aerial photos that directly support a data argument. These images are evidence, not decoration.</div>
+      <div class="cat-keywords">
+        <span class="kw">Satellite</span><span class="kw">Land use</span><span class="kw">Deforestation</span><span class="kw">Concession</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PHOTO STYLE RULES -->
+<div class="section-label">Photo Treatment Rules</div>
+<div class="style-grid">
+
+  <div class="style-card">
+    <div class="style-demo">
+      <div class="style-half photo-clean">
+        <div class="style-label-overlay" style="color:#fff;">✓ Natural & Grounded</div>
+      </div>
+      <div class="style-divider"></div>
+      <div class="style-half photo-bright">
+        <div class="style-label-overlay" style="color:#072245;">✗ Over-Saturated</div>
+      </div>
+    </div>
+    <div class="style-info">
+      <div class="style-rule-title">Saturation: natural, never boosted</div>
+      <div class="style-rule-desc">Reduce saturation 10–15% from the original. Indonesian landscapes are already rich in colour. Boosting saturation makes images look promotional and untrustworthy. We are a data-driven firm, not a travel brand.</div>
+    </div>
+  </div>
+
+  <div class="style-card">
+    <div class="style-demo">
+      <div class="style-half photo-navy-tint" style="position:relative;">
+        <div style="position:absolute;inset:0;background:rgba(7,34,69,0.35);z-index:1;"></div>
+        <div class="style-label-overlay" style="color:#fff;z-index:2;">✓ Navy Tint Overlay</div>
+      </div>
+      <div class="style-divider"></div>
+      <div class="style-half photo-warm">
+        <div class="style-label-overlay" style="color:#fff;">✗ Warm Tone</div>
+      </div>
+    </div>
+    <div class="style-info">
+      <div class="style-rule-title">Colour tone: cool, never warm</div>
+      <div class="style-rule-desc">MaGies images lean cool and neutral. When applying a colour overlay for headers or covers, use a Deep Navy (#072245) tint at 25–40% opacity. Never use warm filters — sepia, golden hour, or orange tones conflict with the brand palette.</div>
+    </div>
+  </div>
+
+  <div class="style-card">
+    <div class="style-demo">
+      <div class="style-half photo-clean" style="align-items:flex-end;padding-bottom:12px;">
+        <div style="background:rgba(7,34,69,0.75);padding:4px 10px;border-radius:3px;">
+          <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:600;color:#70B49A;letter-spacing:0.12em;text-transform:uppercase;">Field Report</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:#fff;line-height:1.2;">Kapuas Watershed</div>
+        </div>
+        <div class="style-label-overlay" style="color:#fff;bottom:auto;top:6px;">✓ Text-safe composition</div>
+      </div>
+      <div class="style-divider"></div>
+      <div class="style-half photo-cluttered">
+        <div class="style-label-overlay" style="color:#fff;">✗ Busy — no text zone</div>
+      </div>
+    </div>
+    <div class="style-info">
+      <div class="style-rule-title">Composition: leave a text-safe zone</div>
+      <div class="style-rule-desc">When a photo is used as a background for text — on a cover slide or document header — it must have a clear, low-detail area where text can sit. Avoid images where the entire frame is busy with texture or pattern.</div>
+    </div>
+  </div>
+
+  <div class="style-card">
+    <div class="style-demo">
+      <div class="style-half photo-desaturated" style="filter:saturate(0.3) brightness(0.95);">
+        <div class="style-label-overlay" style="color:#fff;">✓ Desaturated for data context</div>
+      </div>
+      <div class="style-divider"></div>
+      <div class="style-half photo-landscape">
+        <div class="style-label-overlay" style="color:#fff;">✗ Full colour behind data</div>
+      </div>
+    </div>
+    <div class="style-info">
+      <div class="style-rule-title">Background images behind data: desaturate</div>
+      <div class="style-rule-desc">When a photo sits behind a chart, table, or infographic, reduce saturation to 20–30%. The data must always be the visual focus. A full-colour photo competes with the data for attention.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COLOUR TREATMENTS -->
+<div class="section-label">Approved Colour Treatments</div>
+<div class="treatment-row">
+
+  <div class="treatment-card">
+    <div class="treatment-demo photo-clean"></div>
+    <div class="treatment-info">
+      <div class="treatment-name">Natural</div>
+      <div class="treatment-when">Body images, inline document photos, field documentation.</div>
+      <span class="treatment-badge t-approved">Approved</span>
+    </div>
+  </div>
+
+  <div class="treatment-card">
+    <div class="treatment-demo" style="position:relative;">
+      <div class="photo-landscape" style="position:absolute;inset:0;"></div>
+      <div style="position:absolute;inset:0;background:rgba(7,34,69,0.38);"></div>
+    </div>
+    <div class="treatment-info">
+      <div class="treatment-name">Navy Tint</div>
+      <div class="treatment-when">Cover slides, section dividers, dark header backgrounds.</div>
+      <span class="treatment-badge t-approved">Approved</span>
+    </div>
+  </div>
+
+  <div class="treatment-card">
+    <div class="treatment-demo photo-desaturated" style="filter:saturate(0.25) brightness(0.95);"></div>
+    <div class="treatment-info">
+      <div class="treatment-name">Desaturated</div>
+      <div class="treatment-when">Behind data visualisations, infographics, and tables.</div>
+      <span class="treatment-badge t-approved">Approved</span>
+    </div>
+  </div>
+
+  <div class="treatment-card">
+    <div class="treatment-demo" style="position:relative;">
+      <div class="photo-landscape" style="position:absolute;inset:0;filter:saturate(0.15) brightness(0.9);"></div>
+      <div style="position:absolute;inset:0;background:rgba(72,141,174,0.45);"></div>
+    </div>
+    <div class="treatment-info">
+      <div class="treatment-name">Teal Duotone</div>
+      <div class="treatment-when">Special emphasis pages, pull-quote backgrounds. Use sparingly.</div>
+      <span class="treatment-badge t-conditional">Conditional</span>
+    </div>
+  </div>
+
+  <div class="treatment-card">
+    <div class="treatment-demo photo-warm"></div>
+    <div class="treatment-info">
+      <div class="treatment-name">Warm Tone</div>
+      <div class="treatment-when">Conflicts with brand palette. Do not use in any context.</div>
+      <span class="treatment-badge t-avoid">Avoid</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ILLUSTRATION SYSTEM -->
+<div class="section-label">Illustration & Data Visualisation System</div>
+<div class="illus-grid">
+
+  <div class="illus-card">
+    <div class="illus-demo">
+      <div class="process-mock">
+        <div class="process-node">
+          <div class="process-node-num">01</div>
+          <div class="process-node-label">Landscape<br>Mapping</div>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-node" style="background:#E8F0F7;border-color:#488DAE;">
+          <div class="process-node-num" style="color:#488DAE;">02</div>
+          <div class="process-node-label" style="color:#488DAE;">Legal<br>Review</div>
+        </div>
+        <div class="process-arrow">→</div>
+        <div class="process-node" style="background:#fff;border-color:#072245;">
+          <div class="process-node-num" style="color:#072245;">03</div>
+          <div class="process-node-label" style="color:#072245;">Strategy<br>Brief</div>
+        </div>
+      </div>
+    </div>
+    <div class="illus-info">
+      <div class="illus-name">Process Diagrams</div>
+      <div class="illus-desc">Numbered sequential flows for methodology, engagement steps, and legal procedures. Numbered nodes in brand colours. Arrows in Ocean Blue. Max 5 steps per diagram — split into multiple diagrams if longer.</div>
+      <div class="illus-rule">Colours: Teal nodes → Blue nodes → Navy nodes (light to dark = early to final)</div>
+    </div>
+  </div>
+
+  <div class="illus-card">
+    <div class="illus-demo" style="flex-direction:column;align-items:flex-start;padding:16px 20px;">
+      <div class="chart-mock" style="height:90px;">
+        <div class="chart-bar" style="height:85%;background:#072245;"><div class="chart-bar-label">2020</div></div>
+        <div class="chart-bar" style="height:72%;background:#488DAE;"><div class="chart-bar-label">2021</div></div>
+        <div class="chart-bar" style="height:90%;background:#072245;"><div class="chart-bar-label">2022</div></div>
+        <div class="chart-bar" style="height:55%;background:#70B49A;"><div class="chart-bar-label">2023</div></div>
+        <div class="chart-bar" style="height:40%;background:#70B49A;"><div class="chart-bar-label">2024</div></div>
+      </div>
+      <div style="font-family:'Inter',sans-serif;font-size:7px;color:#aaa;margin-top:6px;">Deforestation rate by year (000 ha) · Source: MoEF, 2024</div>
+    </div>
+    <div class="illus-info">
+      <div class="illus-name">Data Charts & Graphs</div>
+      <div class="illus-desc">Bar, line, and area charts for time-series and comparative data. Use Navy for primary series, Ocean Blue for secondary, Forest Teal for positive trend or target. Always include source and unit. Never use pie charts for more than 3 segments.</div>
+      <div class="illus-rule">Navy = baseline/problem · Teal = improvement/target · Blue = comparison</div>
+    </div>
+  </div>
+
+  <div class="illus-card">
+    <div class="illus-demo">
+      <div class="map-mock">
+        <div class="map-zone" style="background:#488DAE;width:45%;height:55%;top:10%;left:5%;opacity:0.5;border-radius:8px 4px 6px 10px;"></div>
+        <div class="map-zone" style="background:#70B49A;width:30%;height:40%;top:20%;left:40%;opacity:0.6;border-radius:6px 10px 4px 8px;"></div>
+        <div class="map-zone" style="background:#072245;width:20%;height:25%;top:50%;left:65%;opacity:0.5;border-radius:4px 6px 10px 4px;"></div>
+        <div class="map-dot" style="width:8px;height:8px;background:#072245;top:28%;left:22%;"></div>
+        <div class="map-dot" style="width:8px;height:8px;background:#488DAE;top:38%;left:52%;"></div>
+        <div class="map-dot" style="width:6px;height:6px;background:#70B49A;top:58%;left:70%;"></div>
+        <div class="map-label" style="top:5%;right:5%;">Kalimantan</div>
+        <div class="map-label" style="bottom:5%;left:5%;color:#488DAE;">Concession zones</div>
+      </div>
+    </div>
+    <div class="illus-info">
+      <div class="illus-name">Territory & Spatial Maps</div>
+      <div class="illus-desc">Simplified schematic maps for concession boundaries, jurisdiction areas, and landscape coverage. Use brand colours for zone fills. Always include a legend, scale indicator, and data source. Never use raw GIS exports without simplification and brand styling.</div>
+      <div class="illus-rule">Zone fills use brand palette at 50% opacity to allow overlap visibility</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DON'TS -->
+<div class="section-label">Do Not</div>
+<div class="dont-grid">
+
+  <div class="dont-card">
+    <div class="dont-demo" style="background:linear-gradient(135deg,#ff6b6b,#feca57,#48dbfb,#ff9ff3);">
+      <div class="dont-x">✗</div>
+    </div>
+    <div class="dont-info">
+      <div class="dont-title">Do not use non-brand colours in illustrations</div>
+      <div class="dont-desc">All diagrams, charts, and infographics use only the MaGies palette. No random accent colours, no default software palettes (Excel blue, PowerPoint red).</div>
+    </div>
+  </div>
+
+  <div class="dont-card">
+    <div class="dont-demo" style="background:#F5F7F6;display:flex;flex-direction:column;gap:6px;padding:14px;">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div style="width:24px;height:24px;background:#e0e0e0;border-radius:4px;flex-shrink:0;"></div>
+        <div style="font-family:'Inter',sans-serif;font-size:8px;color:#aaa;">Generic stock photo: business handshake, city skyline, globe graphic</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div style="width:24px;height:24px;background:#e0e0e0;border-radius:4px;flex-shrink:0;"></div>
+        <div style="font-family:'Inter',sans-serif;font-size:8px;color:#aaa;">Smiling executives at whiteboard</div>
+      </div>
+      <div class="dont-x" style="top:8px;right:8px;">✗</div>
+    </div>
+    <div class="dont-info">
+      <div class="dont-title">Do not use generic corporate stock photos</div>
+      <div class="dont-desc">Handshakes, skylines, globe graphics, and whiteboard meetings have no place in MaGies materials. Every image must connect directly to forests, land, communities, or fieldwork.</div>
+    </div>
+  </div>
+
+  <div class="dont-card">
+    <div class="dont-demo" style="background:#F5F7F6;display:flex;align-items:center;justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-size:28px;">🌿🌍💚🌱♻️</div>
+        <div style="font-family:'Inter',sans-serif;font-size:8px;color:#aaa;margin-top:4px;">Emoji-as-illustration</div>
+      </div>
+      <div class="dont-x">✗</div>
+    </div>
+    <div class="dont-info">
+      <div class="dont-title">Do not use emoji or clip art as illustration</div>
+      <div class="dont-desc">Emoji, flat icon packs, and clip art undermine the firm's credibility. If a diagram needs an icon, use a simple geometric shape from the brand palette instead.</div>
+    </div>
+  </div>
+
+  <div class="dont-card">
+    <div class="dont-demo" style="background:#F5F7F6;padding:12px;">
+      <div style="width:100%;height:70px;background:linear-gradient(135deg,#072245,#488DAE,#70B49A);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+        <div style="font-family:'DM Sans',sans-serif;font-size:7px;font-weight:600;color:rgba(255,255,255,0.4);text-align:center;padding:0 10px;">Community members from Village X photographed without consent</div>
+      </div>
+      <div class="dont-x">✗</div>
+    </div>
+    <div class="dont-info">
+      <div class="dont-title">Do not publish community photos without consent</div>
+      <div class="dont-desc">Photographs of local communities and indigenous peoples require explicit consent and must respect the dignity of subjects. When in doubt, use landscape photos instead.</div>
+    </div>
+  </div>
+
+  <div class="dont-card">
+    <div class="dont-demo photo-warm" style="position:relative;">
+      <div style="position:absolute;inset:0;background:rgba(255,150,50,0.4);"></div>
+      <div class="dont-x">✗</div>
+    </div>
+    <div class="dont-info">
+      <div class="dont-title">Do not apply warm or sepia filters</div>
+      <div class="dont-desc">Warm colour grading — orange, golden, sepia — conflicts with the MaGies palette and gives images a nostalgic or promotional feel that undercuts the firm's analytical authority.</div>
+    </div>
+  </div>
+
+  <div class="dont-card">
+    <div class="dont-demo" style="background:#F5F7F6;padding:10px;display:flex;align-items:center;justify-content:center;">
+      <div style="width:80px;height:70px;border-radius:50%;background:conic-gradient(#072245 0% 35%, #488DAE 35% 60%, #70B49A 60% 75%, #55656F 75% 88%, #aaa 88% 100%);position:relative;">
+        <div style="position:absolute;inset:12px;background:#F5F7F6;border-radius:50%;"></div>
+      </div>
+      <div class="dont-x">✗</div>
+    </div>
+    <div class="dont-info">
+      <div class="dont-title">Do not use pie charts with more than 3 segments</div>
+      <div class="dont-desc">Pie charts with 4+ segments are illegible and convey imprecision. Use a bar chart or ranked table instead. Pie charts are only acceptable for simple two- or three-way splits.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- STOCK PHOTO GUIDE -->
+<div class="section-label">Sourcing Guide — Unsplash & Open Source</div>
+<div class="unsplash-card">
+  <div>
+    <div class="unsplash-col-title">Search terms that work for MaGies</div>
+    <div class="unsplash-item do">Aerial forest Indonesia / Borneo / Sumatra / Kalimantan</div>
+    <div class="unsplash-item do">Peatland, mangrove, tropical rainforest canopy</div>
+    <div class="unsplash-item do">River aerial Southeast Asia, deforestation edge</div>
+    <div class="unsplash-item do">Community meeting outdoor, village consultation</div>
+    <div class="unsplash-item do">Field researcher, scientist forest, GPS mapping outdoors</div>
+    <div class="unsplash-item do">Palm oil plantation aerial, mining site drone</div>
+    <div class="unsplash-item dont">Nature abstract, green background, leaf texture (too generic)</div>
+    <div class="unsplash-item dont">Business meeting, office, handshake, corporate team</div>
+    <div class="unsplash-item dont">Cartoon earth, green energy icons, ESG graphic</div>
+  </div>
+  <div>
+    <div class="unsplash-col-title">Selection criteria before using any stock photo</div>
+    <div class="unsplash-item do">The image shows a real, specific landscape — not a generic "nature" stock photo</div>
+    <div class="unsplash-item do">It is licensed for commercial use (Unsplash: always yes. Others: verify)</div>
+    <div class="unsplash-item do">The subject matter directly supports the argument in the document</div>
+    <div class="unsplash-item do">It has a text-safe zone if it will be used as a background</div>
+    <div class="unsplash-item do">It passes the cool-tone check — no strong warm or golden-hour cast</div>
+    <div class="unsplash-item dont">Do not use an image just because it looks nice. Every image must earn its place by supporting a specific point.</div>
+    <div class="unsplash-item dont">Do not crop faces in a way that dehumanises or removes context from community photos</div>
+  </div>
+</div>
+
+<div style="margin-top:28px;background:#072245;border-radius:12px;padding:20px 24px;">
+  <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#70B49A;margin-bottom:10px;">Transition to own documentation</div>
+  <div style="font-family:'Inter',sans-serif;font-size:12.5px;font-weight:300;color:#fff;line-height:1.75;">As MaGies builds its own field documentation library, stock photos must be systematically replaced. Every time MaGies conducts a site visit, field audit, or community consultation, at minimum <strong style="color:#70B49A;font-weight:500;">10 publication-ready photos</strong> should be captured and catalogued with location, date, subject description, and consent status. This library becomes a proprietary visual asset that no competitor can replicate.</div>
+</div>
+
+</body>
+</html>

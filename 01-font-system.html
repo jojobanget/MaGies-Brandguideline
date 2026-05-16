@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500;600&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f2f1ee; font-family: 'Inter', sans-serif; padding: 36px 28px; }
+
+  .page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 30px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px 26px 22px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .card:hover {
+    border-color: #2C5F6E;
+    box-shadow: 0 4px 20px rgba(44,95,110,0.10);
+  }
+
+  .label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #2C5F6E;
+    margin-bottom: 18px;
+  }
+
+  .divider {
+    height: 1px;
+    background: #ebebeb;
+    margin: 14px 0;
+  }
+
+  .body-text {
+    line-height: 1.65;
+    color: #444;
+    margin-bottom: 16px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #edf2f4;
+    color: #2C5F6E;
+  }
+  .tag.warn { background: #fff8ed; color: #b45309; }
+
+  .meta {
+    font-size: 10.5px;
+    color: #999;
+    line-height: 1.55;
+  }
+
+  .note {
+    margin-top: 22px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.65;
+  }
+  .note strong { color: #111; }
+</style>
+</head>
+<body>
+
+<div class="page-title">Madani Strategies — Font Pair Options (Brainstorm)</div>
+
+<div class="grid">
+
+  <!-- A -->
+  <div class="card">
+    <div class="label">Option A — Classic Authority</div>
+    <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:#1a2e35; line-height:1.15; margin-bottom:6px;">Madani Strategies</div>
+    <div style="font-family:'Montserrat',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:#2C5F6E; margin-bottom:14px;">Aligning Business with Nature</div>
+    <div class="divider"></div>
+    <div class="body-text" style="font-family:'Montserrat',sans-serif; font-size:12.5px; font-weight:300;">
+      We help corporations navigate the intersection of environmental integrity and commercial performance. Our approach is grounded in law, ecology, and systems thinking.
+    </div>
+    <div class="tags">
+      <span class="tag">Playfair Display — Heading</span>
+      <span class="tag">Montserrat — Body & UI</span>
+    </div>
+    <div class="meta">Strong editorial feel. Best for reports, proposals, and formal publications.</div>
+  </div>
+
+  <!-- B -->
+  <div class="card">
+    <div class="label">Option B — Modern & Precise</div>
+    <div style="font-family:'DM Sans',sans-serif; font-size:30px; font-weight:600; color:#1a2e35; letter-spacing:-0.02em; line-height:1.15; margin-bottom:6px;">Madani Strategies</div>
+    <div style="font-family:'DM Sans',sans-serif; font-size:11px; font-weight:400; letter-spacing:0.14em; text-transform:uppercase; color:#2C5F6E; margin-bottom:14px;">Aligning Business with Nature</div>
+    <div class="divider"></div>
+    <div class="body-text" style="font-family:'DM Sans',sans-serif; font-size:12.5px; font-weight:300;">
+      We help corporations navigate the intersection of environmental integrity and commercial performance. Our approach is grounded in law, ecology, and systems thinking.
+    </div>
+    <div class="tags">
+      <span class="tag">DM Sans — All Weights</span>
+      <span class="tag">Inter — Secondary/Caption</span>
+    </div>
+    <div class="meta">Single-family system. Clean, consultancy-grade. Works best in slides, dashboards, and digital content.</div>
+  </div>
+
+  <!-- C -->
+  <div class="card">
+    <div class="label">Option C — Refined & Organic</div>
+    <div style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:600; color:#1a2e35; letter-spacing:0.01em; line-height:1.15; margin-bottom:6px;">Madani Strategies</div>
+    <div style="font-family:'Nunito Sans',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#2C5F6E; margin-bottom:14px;">Aligning Business with Nature</div>
+    <div class="divider"></div>
+    <div class="body-text" style="font-family:'Nunito Sans',sans-serif; font-size:12.5px; font-weight:300;">
+      We help corporations navigate the intersection of environmental integrity and commercial performance. Our approach is grounded in law, ecology, and systems thinking.
+    </div>
+    <div class="tags">
+      <span class="tag">Cormorant Garamond — Display</span>
+      <span class="tag">Nunito Sans — Body & UI</span>
+    </div>
+    <div class="meta">High elegance, lighter formality. Closer to a sustainability-forward design studio or purpose-driven brand tone.</div>
+  </div>
+
+  <!-- D -->
+  <div class="card">
+    <div class="label">Option D — Grounded & Authoritative</div>
+    <div style="font-family:'Libre Baskerville',serif; font-size:26px; font-weight:700; color:#1a2e35; line-height:1.15; margin-bottom:6px;">Madani Strategies</div>
+    <div style="font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:#2C5F6E; margin-bottom:14px;">Aligning Business with Nature</div>
+    <div class="divider"></div>
+    <div class="body-text" style="font-family:'Inter',sans-serif; font-size:12.5px; font-weight:400;">
+      We help corporations navigate the intersection of environmental integrity and commercial performance. Our approach is grounded in law, ecology, and systems thinking.
+    </div>
+    <div class="tags">
+      <span class="tag">Libre Baskerville — Display</span>
+      <span class="tag">Inter — Body & UI</span>
+      <span class="tag warn">Heavier on screen</span>
+    </div>
+    <div class="meta">Closest to law-firm gravitas. Dense authority. Best if primary output is long-form written documents.</div>
+  </div>
+
+</div>
+
+<div class="note">
+  <strong>All options use Google Fonts</strong> — free, web-ready, available for print and Office apps.
+  Each pair is shown at realistic sizes across three contexts: heading, tagline, and body paragraph.
+</div>
+
+</body>
+</html>
